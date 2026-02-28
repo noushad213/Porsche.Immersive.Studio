@@ -1,0 +1,529 @@
+# PRODUCT REQUIREMENTS DOCUMENT
+
+## Product Name: **Porsche Immersive Studio**
+
+---
+
+# 1. Executive Summary
+
+Porsche Immersive Studio is a scroll-driven, cinematic digital showroom that transforms traditional car browsing into a performance-led narrative experience.
+
+Instead of listing cars and specs, the experience:
+
+* Tells a performance story through motion
+* Allows real-time interaction with 3D models
+* Reduces configurator overload
+* Integrates lightweight buying features
+* Celebrates Porsche heritage
+
+It is a frontend-first, immersive UX prototype.
+
+---
+
+# 2. Problem Statement
+
+Current Porsche digital experiences are:
+
+* Premium but predictable
+* Information-heavy
+* Overwhelming in configuration flow
+* Low in emotional immersion
+
+Users scroll through specs.
+They don’t feel the machine.
+
+---
+
+# 3. Vision
+
+Design a digital showroom that:
+
+* Feels engineered, not templated
+* Uses scroll as narrative control
+* Makes performance visual and interactive
+* Transitions naturally into purchase intent
+* Honors brand history through dynamic storytelling
+
+---
+
+# 4. Product Goals
+
+1. Deliver a cinematic scroll-driven experience
+2. Enable multi-model exploration
+3. Provide real-time visual configuration
+4. Offer optimized wishlist + cart UI
+5. Showcase Porsche heritage through timeline storytelling
+6. Maintain premium, minimal, modern aesthetic
+
+---
+
+# 5. Target Users
+
+### Primary: Performance Buyer
+
+* 28–45
+* High disposable income
+* Design-aware
+* Emotion-driven purchase behavior
+
+### Secondary: Brand Enthusiast
+
+* Interested in history
+* Loves technical depth
+* Wants immersive exploration
+
+---
+
+# 6. Experience Architecture
+
+Single-page immersive flow:
+
+1. Hero Entry
+2. Model Selector
+3. Scroll-Based Cinematic Section
+4. Interactive 3D Configurator
+5. Performance Visualization
+6. Wishlist & Cart
+7. Heritage Timeline
+8. Ownership CTA
+
+---
+
+# 7. Feature Requirements (MVP Scope)
+
+---
+
+## 7.1 Hero Section
+
+Purpose:
+Immediate immersion.
+
+Features:
+
+* Fullscreen visual (3D or animated)
+* Minimal headline
+* Scroll indicator
+* Model selector (floating UI)
+
+Interactions:
+
+* Hover micro animations
+* Smooth transition on scroll
+
+---
+
+## 7.2 Multi-Model Switching
+
+Users can switch between up to 3 models.
+
+Requirements:
+
+* Smooth fade transition
+* Load corresponding 3D asset
+* Subtle background tone shift
+* Persist selected model in state
+
+Constraint:
+No heavy loading delays.
+
+---
+
+## 7.3 Scroll-Based Cinematic Story (Core Differentiator)
+
+Implementation:
+Optimized frame-by-frame canvas animation (max 80–100 frames)
+
+Behavior:
+As user scrolls:
+
+* Car rotates
+* Zoom into headlights
+* Wheel detail reveal
+* Interior highlight
+* Rear performance shot
+
+Overlay text appears per segment:
+
+* Performance metrics
+* Engineering statements
+
+Goal:
+Emotional storytelling, not specs list.
+
+Performance Requirement:
+Must remain smooth on mid-range laptop.
+
+---
+
+## 7.4 Interactive 3D Configurator (Real GLTF)
+
+Purpose:
+Hands-on exploration.
+
+Controls:
+
+* Exterior color (3–4 options)
+* Wheel type (2 options)
+* Interior theme (2 options)
+
+Behavior:
+
+* Real-time material updates
+* Smooth transitions
+* Subtle lighting changes
+
+Constraint:
+No dropdown menus.
+Minimal floating UI.
+
+---
+
+## 7.5 Performance Visualization Section
+
+Triggered on scroll.
+
+Animated elements:
+
+* 0–100 acceleration meter
+* Torque bar animation
+* Top speed radial gauge
+* Pulse/glow effect
+
+No real data processing.
+Predefined performance data per model.
+
+---
+
+## 7.6 Wishlist & Cart (Frontend Only)
+
+Wishlist:
+
+* Toggle button
+* Persistent during session
+
+Cart:
+
+* Slide-in side panel
+* Display selected:
+
+  * Model
+  * Configuration
+  * Price (static base + config multiplier)
+
+Checkout:
+
+* CTA button only (mock)
+
+No backend.
+No auth.
+
+---
+
+## 7.7 Heritage Timeline Section
+
+Scroll-controlled timeline:
+
+Start:
+1948 – First Porsche model
+
+As user scrolls:
+
+* Timeline marker advances
+* Model cards fade in
+* Background subtly shifts tone
+
+Limit:
+Maximum 5 historical milestones.
+
+Purpose:
+Brand depth + narrative closure.
+
+---
+
+# 8. Visual Design System
+
+Color Palette:
+
+* Matte black (#0a0a0a)
+* Charcoal gradients
+* Porsche red accent
+* Subtle glow edges
+
+Typography:
+
+* Wide uppercase headings
+* Clean sans-serif body
+* Large spacing
+* Minimal paragraphs
+
+UI Philosophy:
+No clutter.
+No card overload.
+Engineering aesthetic.
+
+---
+
+# 9. Motion Design Principles
+
+* Smooth cubic-bezier easing
+* No bouncy animations
+* Motion mimics acceleration
+* Staggered fade-ins
+* Controlled camera movements
+
+Scroll is primary interaction driver.
+
+---
+
+# 10. Technical Architecture
+
+Frontend:
+
+* Next.js
+* Tailwind CSS
+* Framer Motion
+* GSAP ScrollTrigger
+* Three.js
+
+Rendering Strategy:
+
+* Canvas for frame animation
+* WebGL for 3D configurator
+* Local state management only
+
+Optimization:
+
+* Frame images compressed (WebP)
+* Preload essential frames only
+* Lazy load non-critical sections
+
+---
+
+# 11. Non-Functional Requirements
+
+* Smooth scroll performance
+* No visible layout shifts
+* Fast initial load
+* Works on modern Chrome/Edge
+
+Desktop-first immersive.
+Responsive layout simplified for smaller screens.
+
+---
+
+# 12. Out of Scope
+
+* Backend integration
+* Real payment gateway
+* AI-based recommendation engine
+* Full spec database
+* Full AR implementation
+
+
+# 15. Demo Narrative
+
+Opening line:
+“Most automotive websites inform. Ours immerses.”
+
+Then show:
+
+1. Cinematic scroll storytelling
+2. Model switching
+3. Real-time configuration
+4. Performance visualization
+5. Wishlist/cart
+6. Heritage timeline
+
+End with:
+“This transforms browsing into performance-driven digital ownership.”
+
+---
+
+# 13. Loading & Splash Experience
+
+## 1. Purpose
+
+The loading experience must:
+
+Reinforce performance identity
+
+Mask asset preloading
+
+Set emotional tone before interaction
+
+Avoid feeling like a generic spinner
+
+It should feel engineered, not decorative.
+
+2. Entry Splash Screen — “0–100 Ignition Sequence”
+Concept
+
+The site does not open immediately.
+
+It boots like a performance machine.
+
+Visual metaphor:
+Acceleration from 0 → 100%
+
+Not a normal progress bar.
+It is a performance ramp-up.
+
+Functional Requirements
+
+Fullscreen black background
+
+Center-aligned numeric counter (0 → 100%)
+
+Animated background visual:
+Option A: Stylized tachometer sweep
+Option B: Motion-blurred car silhouette accelerating
+Option C: Abstract light streak acceleration lines
+
+When counter hits 100:
+
+Quick flash transition
+
+Fade into Hero section
+
+Duration:
+2–4 seconds maximum.
+
+Must not exceed 5 seconds.
+
+Technical Logic
+
+While splash is active:
+
+Preload:
+
+3D GLTF models
+
+Frame sequence images
+
+Fonts
+
+Key UI assets
+
+Progress counter logic:
+Tie percentage to actual loading progress if possible.
+If complex, simulate controlled progress (linear + easing).
+
+Visual Direction
+
+Typography:
+Large, bold numeric:
+“0” → “100”
+
+Style:
+Industrial
+Wide tracking
+Minimal UI
+
+Subtle ambient sound optional (if time permits).
+
+3. Mid-Session Loading Overlay
+
+Purpose:
+Mask heavy asset transitions.
+
+Triggered When:
+
+Switching models
+
+Loading configurator assets
+
+Entering cinematic scroll section
+
+Functional Requirements
+
+Semi-transparent dark overlay
+
+Minimal animated Porsche red line sweep
+
+Small percentage indicator OR loading pulse
+
+Must feel integrated into design
+
+Duration:
+Under 1.5 seconds ideally.
+
+Behavior
+
+When model switch is clicked:
+
+Fade overlay in (300ms)
+
+Load model
+
+Fade overlay out (300ms)
+
+Must feel seamless.
+
+4. Integration Into Experience Flow
+
+Final Flow:
+
+Splash 0–100 Acceleration Screen
+
+Hero Section
+
+Scroll Cinematic
+
+Model Switch (overlay loading)
+
+Configurator
+
+Wishlist/Cart
+
+Timeline
+
+Loading moments feel intentional, not technical.
+
+5. Design Constraints
+
+Avoid:
+
+Generic spinners
+
+Circular loading icons
+
+Bouncy animations
+
+Bright UI elements
+
+Everything must feel:
+Precision-engineered.
+
+6. Technical Recommendation
+
+Splash Implementation:
+
+Fullscreen div before app mount
+
+Controlled state: isLoaded
+
+Use GSAP or requestAnimationFrame for counter
+
+Preload assets via Promise.all()
+
+Mid Loading Overlay:
+
+Global loading state
+
+Animate with Framer Motion
+
+Do not block main thread excessively.
+
+7. Risk Warning
+
+Do not overcomplicate the splash.
+
+If you attempt:
+
+Real physics animation
+
+Heavy video background
+
+You will hurt initial load.
+
+Keep it elegant and lightweight.

@@ -1,0 +1,398 @@
+# 1. Product Vision
+
+Create a bold, experimental, cinematic Porsche web experience that merges:
+
+* High-end luxury UI (dark, premium aesthetic)
+* Scroll-driven storytelling
+* Interactive 3D model exploration
+* Timeline-based brand history
+* Functional but lightweight e-commerce (wishlist, cart, buy)
+
+This is not a normal product site.
+It should feel like an interactive digital showroom + brand documentary.
+
+---
+
+# 2. Global Experience Principles
+
+### 2.1 Visual Direction
+
+Inspired by the referenced Dribbble concept:
+
+* Matte black / graphite backgrounds
+* Soft gradients
+* Subtle glassmorphism panels
+* Large bold typography
+* Floating cards with depth shadows
+* Smooth transitions
+* Generous whitespace
+* Premium automotive aesthetic
+
+Mood: Cinematic. Confident. Minimal. Technical.
+
+---
+
+# 3. Information Architecture
+
+1. Splash / Loading Screen
+2. Landing (Hero Experience)
+3. Model Selection + 3D Interaction
+4. Scroll-Based Cinematic Section
+5. Buying / Wishlist / Cart
+6. History Timeline
+7. Footer
+
+All transitions between sections should feel seamless and animated — no hard page jumps.
+
+---
+
+# 4. Splash Screen (Pre-Load Experience)
+
+### 4.1 Purpose
+
+* Preload heavy assets (GLB, video frames, fonts)
+* Create dramatic entry
+
+### 4.2 UI Elements
+
+**Center:**
+
+* Large animated number: 0 → 100%
+* Numeric typography: ultra-thin, futuristic
+
+**Background Option A:**
+
+* Car accelerating animation (0–100 visual metaphor)
+
+**Background Option B:**
+
+* Abstract animated speed lines / motion blur gradient
+
+### 4.3 Behavior
+
+* Counter increases based on actual asset load
+* Subtle scale animation on numbers
+* At 100%:
+
+  * Quick fade to black
+  * Smooth transition into hero
+
+Duration target: 2–4 seconds max.
+
+---
+
+# 5. Main Landing Screen (Hero Experience)
+
+## 5.1 Layout Structure
+
+Left side:
+
+* Brand mark
+* Model name (large bold)
+* Short tagline
+* CTA buttons:
+
+  * Explore
+  * Configure
+  * Buy Now
+
+Right side:
+
+* Large visual (video frame scroll system OR 3D object)
+* Floating glass info cards (speed, power, torque)
+
+Bottom:
+
+* Scroll indicator (animated line or arrow)
+
+---
+
+## 5.2 Scroll-Based Cinematic Section
+
+You decided to use a video broken into hundreds of frames.
+
+### Implementation Logic:
+
+* Convert video to 200–400 optimized frames
+* On scroll:
+
+  * Map scroll position to frame index
+  * Update image sequence
+* Overlay text transitions based on scroll range
+
+### Sections Inside Scroll:
+
+1. Front angle → “Design Philosophy”
+2. Side profile → “Aerodynamics”
+3. Interior → “Craftsmanship”
+4. Rear angle → “Engineering Precision”
+
+Each section:
+
+* Text fades in from side
+* Slight blur transition
+* Background darkens slightly for readability
+
+Performance constraint:
+
+* Lazy load frames
+* Compress aggressively
+* Use requestAnimationFrame for smoothness
+
+---
+
+# 6. Model Switching System
+
+You will use multiple GLB/GLTF files.
+
+## 6.1 UI Component
+
+Horizontal model selector:
+
+* Cards with thumbnail
+* Model name
+* Year
+
+When selected:
+
+* Smooth fade out current
+* Load new model
+* Retain camera position
+
+No full page refresh.
+
+---
+
+# 7. 3D Model Interaction Section
+
+Separate from scroll video section.
+
+## Features:
+
+* Orbit control
+* Zoom
+* Drag to rotate
+* Real-time color change
+
+---
+
+## Real-Time Color Change (Technical Direction)
+
+Since GLB is single color:
+
+### Approach:
+
+* Use material override
+* Target mesh
+* Replace material color dynamically
+
+If using Three.js:
+
+* Access mesh.material.color.set()
+
+Advanced option:
+
+* Use environment maps for realism
+
+UI:
+
+* Color swatches (circular)
+* Active selection glow
+
+No texture swapping unless needed.
+
+---
+
+# 8. Buying Section
+
+Lightweight e-commerce simulation.
+
+## UI Layout:
+
+Right side:
+
+* Price
+* Variant selector
+* Color selection
+* Delivery estimate
+
+Buttons:
+
+* Add to Wishlist
+* Add to Cart
+* Buy Now
+
+Left side:
+
+* Large static model image
+
+Cart:
+
+* Slide-in side panel
+* Smooth animation
+* Editable quantity
+* Remove option
+
+No real payment gateway required.
+
+---
+
+# 9. Timeline / History Section (Scroll-Based)
+
+## Concept:
+
+Interactive vertical timeline showing Porsche evolution.
+
+## Structure:
+
+Full width dark background.
+
+Center:
+
+* Vertical glowing timeline line
+
+Left/Right alternating:
+
+* Car image
+* Year
+* Model name
+* Key specs
+* Historic note
+
+---
+
+## Scroll Behavior:
+
+As user scrolls:
+
+* Timeline line “fills” progressively
+* Each year snaps into focus
+* Older years fade back slightly
+* Subtle parallax on images
+
+---
+
+## Timeline Content Example:
+
+* 1948 – First production model
+* 1964 – 911 introduction
+* 2000s – Modern era
+
+Each reveal:
+
+* Year scales from 0.8 → 1.2 → 1
+* Glass card fades upward
+
+Animation timing:
+
+* 300–600ms per reveal
+
+---
+
+# 10. Transitions Between Landing and Timeline
+
+When user scrolls past buying section:
+
+* Screen darkens
+* Subtle engine sound fade-in (optional)
+* “Heritage” title appears
+* Timeline emerges from center
+
+Make it feel like entering a documentary chapter.
+
+---
+
+# 11. Loading Between Heavy Sections
+
+When switching models or entering 3D view:
+
+Mid-screen loading overlay:
+
+* Thin animated progress bar
+* Subtle rotating wireframe car
+* Text: “Preparing Experience”
+
+Must not freeze UI.
+
+---
+
+# 12. Typography
+
+Primary:
+
+* Modern sans-serif (bold weight for model names)
+
+Secondary:
+
+* Thin weight for numbers and percentages
+
+Large numeric typography is a recurring theme:
+
+* 0–100 splash
+* Years in timeline
+* Speed stats
+
+---
+
+# 13. Motion Guidelines
+
+Everything should:
+
+* Ease in/out
+* Never linear
+* Slight overshoot on large numbers
+* Micro-interactions on hover
+
+Avoid:
+
+* Abrupt transitions
+* Janky scroll
+* Overcrowded overlays
+
+---
+
+# 14. Performance Constraints (Critical)
+
+You only have 5 hours.
+
+Therefore:
+
+1. Limit video frames to ~200.
+2. Preload first 20 frames immediately.
+3. Lazy load the rest.
+4. Keep GLB under 5MB per model.
+5. Avoid heavy physics or advanced shaders.
+
+If performance drops, remove effects before removing core flow.
+
+---
+
+# 15. Demo Strategy (Judges)
+
+Live demo flow:
+
+1. Splash (dramatic entry)
+2. Hero (wow factor)
+3. Scroll cinematic
+4. Switch model
+5. Change color live
+6. Add to cart
+7. Timeline history
+8. Quick recap
+
+Control scroll speed manually during demo.
+
+---
+
+# 16. What Makes This Win
+
+* Cohesive storytelling
+* Smooth transitions
+* Strong visual hierarchy
+* Experimental but controlled design
+* No broken flows
+* No lag
+
+If something feels flashy but unstable, remove it.
+
+Stability > complexity.

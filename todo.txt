@@ -1,0 +1,31 @@
+# Porsche Immersive Studio - Implementation Todo List
+
+## Foundation & Setup
+- [ ] Initialize Next.js project with Tailwind CSS
+- [ ] Install dependencies: Three.js, GSAP, Framer Motion, @react-three/fiber, @react-three/drei
+- [ ] Set up global design system (matte black #0a0a0a, Porsche red, glassmorphism)
+
+## Phase 1: Splash & Hero
+- [ ] Implement 0-100 ignition sequence with asset preloading (GLB, images, fonts)
+- [ ] Create hero layout with bold typography, Explore/Configure/Buy CTAs
+- [ ] Add floating glass info cards for speed, power, and torque stats
+
+## Phase 2: Cinematic Scroll Experience
+- [ ] Build canvas-based image sequence player (200-400 optimized frames)
+- [ ] Implement GSAP ScrollTrigger for frame mapping and text transitions
+- [ ] Create scroll-synced overlays for Design, Aerodynamics, and Craftsmanship
+
+## Phase 3: 3D Interaction & Configurator
+- [ ] Set up Three.js scene with model switching logic (up to 3 GLB models)
+- [ ] Implement real-time color change system via material overrides
+- [ ] Add mid-session loading overlay for seamless asset transitions
+
+## Phase 4: Performance & Shopping
+- [ ] Build animated performance gauges (0-100 meter, torque bar, radial gauge)
+- [ ] Implement wishlist toggle and slide-in cart panel (frontend-only mock)
+- [ ] Create variant and color selectors for the buying section
+
+## Phase 5: Heritage & Final Polish
+- [ ] Implement interactive vertical timeline with focus-snapping scroll behavior
+- [ ] Add parallax effects to historical imagery and smooth "Heritage" entry transition
+- [ ] Final performance audit and micro-interaction polish (hover effects, easing)
