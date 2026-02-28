@@ -3,6 +3,7 @@
 import { useState, MouseEvent } from "react";
 import { motion, useSpring, useTransform } from "framer-motion";
 import { ShoppingCart, Heart, Menu } from "lucide-react";
+import Link from "next/link";
 
 export default function Hero({ onReplay }: { onReplay?: () => void }) {
     // Smooth springs for tracking mouse
@@ -31,36 +32,7 @@ export default function Hero({ onReplay }: { onReplay?: () => void }) {
             className="relative w-full h-screen overflow-hidden flex flex-col justify-center bg-[#f8f6f3]"
             onMouseMove={handleMouseMove}
         >
-            {/* Top Navigation Overlay (Icons only) */}
-            <motion.nav
-                className="absolute top-0 w-full px-6 py-8 flex justify-between items-center z-50 pointer-events-auto"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.5 }}
-            >
-                {/* Brand in top left just for grounding */}
-                <div className="font-mono text-xs tracking-widest text-black/50 uppercase">
-                    Porsche.Studio
-                </div>
 
-                {/* Right side icons */}
-                <div className="flex items-center gap-6">
-                    <button className="text-[#2a2724] hover:text-porsche-red transition-colors">
-                        <Heart className="w-5 h-5" strokeWidth={1.5} />
-                    </button>
-                    <button className="text-[#2a2724] hover:text-porsche-red transition-colors relative">
-                        <ShoppingCart className="w-5 h-5" strokeWidth={1.5} />
-                        <span className="absolute -top-1 -right-2 bg-porsche-red text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold">
-                            0
-                        </span>
-                    </button>
-                    <div className="w-px h-6 bg-black/10 mx-2"></div>
-                    <button className="text-[#2a2724] hover:text-porsche-red transition-colors flex items-center gap-2 uppercase font-mono text-xs tracking-widest">
-                        <Menu className="w-5 h-5" strokeWidth={1.5} />
-                        <span className="hidden md:inline">Menu</span>
-                    </button>
-                </div>
-            </motion.nav>
 
             {/* Background container (Image) */}
             <motion.div
@@ -111,20 +83,30 @@ export default function Hero({ onReplay }: { onReplay?: () => void }) {
 
                 {/* Central Action Buttons */}
                 <motion.div
-                    className="flex flex-col md:flex-row gap-6 w-full max-w-md justify-center mt-4 pointer-events-auto"
+                    className="flex flex-col md:flex-row gap-6 w-full max-w-lg justify-center mt-8 pointer-events-auto"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 0.6 }}
                 >
-                    <button className="group relative w-full md:w-auto px-10 py-4 bg-transparent border border-[#d4cfc8] text-[#1a1714] font-medium flex-1 items-center justify-center rounded-sm hover:border-[#1a1714] transition-all duration-300 uppercase tracking-[0.2em] text-xs backdrop-blur-sm overflow-hidden shadow-sm hover:shadow-md bg-white/50">
-                        <span className="relative z-10 transition-colors duration-300 group-hover:text-white">Explore Models</span>
-                        <div className="absolute inset-0 bg-[#1a1714] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0"></div>
-                    </button>
+                    <Link href="/models" className="group relative px-8 py-4 w-full md:w-auto flex-1 flex items-center justify-center rounded-lg transition-all duration-500 uppercase tracking-[0.2em] text-xs font-semibold overflow-hidden bg-white/30 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_0_rgba(0,0,0,0.03)] hover:shadow-[0_8px_40px_0_rgba(0,0,0,0.08)] hover:-translate-y-1 text-[#1a1714]">
+                        <span className="relative z-10 transition-transform duration-300 group-hover:scale-105 inline-block cursor-pointer">Explore Models</span>
 
-                    <button className="group relative w-full md:w-auto px-10 py-4 bg-porsche-red text-white border border-porsche-red font-medium flex-1 items-center justify-center rounded-sm transition-all duration-300 uppercase tracking-[0.2em] text-xs overflow-hidden shadow-sm hover:shadow-lg hover:shadow-porsche-red/20 shadow-porsche-red/10">
-                        <span className="relative z-10">Enter Journey</span>
-                        <div className="absolute inset-0 bg-[#e01535] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0"></div>
-                    </button>
+                        {/* Embedded Glass Shine */}
+                        <div className="absolute top-0 left-[-100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/80 to-transparent skew-x-[-25deg] group-hover:left-[200%] transition-all duration-[1.2s] ease-in-out pointer-events-none z-0"></div>
+
+                        {/* Subtle background shift on hover */}
+                        <div className="absolute inset-0 bg-white/0 group-hover:bg-white/20 transition-colors duration-500"></div>
+                    </Link>
+
+                    <Link href="/journey" className="group relative px-8 py-4 w-full md:w-auto flex-1 flex items-center justify-center rounded-lg transition-all duration-500 uppercase tracking-[0.2em] text-xs font-semibold overflow-hidden bg-[#e01535]/80 backdrop-blur-xl border border-[#e01535]/40 shadow-[0_8px_32px_0_rgba(224,21,53,0.2)] hover:shadow-[0_8px_40px_0_rgba(224,21,53,0.4)] hover:-translate-y-1 text-white">
+                        <span className="relative z-10 transition-transform duration-300 group-hover:scale-105 inline-block cursor-pointer">Enter Journey</span>
+
+                        {/* Embedded Glass Shine */}
+                        <div className="absolute top-0 left-[-100%] w-[50%] h-full bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-[-25deg] group-hover:left-[200%] transition-all duration-[1.2s] ease-in-out pointer-events-none z-0"></div>
+
+                        {/* Subtle background shift on hover */}
+                        <div className="absolute inset-0 bg-[#e01535]/0 group-hover:bg-[#e01535]/50 transition-colors duration-500"></div>
+                    </Link>
                 </motion.div>
             </div>
 

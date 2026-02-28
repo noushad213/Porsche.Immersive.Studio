@@ -7,6 +7,7 @@ import SplashScreen from "@/components/SplashScreen";
 import Hero from "@/components/Hero";
 import StoryStack from "@/components/StoryStack";
 import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -25,6 +26,7 @@ export default function Home() {
 
       {!isLoading && (
         <>
+          <Navbar />
           <Hero onReplay={handleRestart} />
           <StoryStack />
           <Footer />
