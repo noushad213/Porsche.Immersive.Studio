@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+  
+  --color-porsche-red: #D5001C;
+  --color-matte-black: #0a0a0a;
+  --color-charcoal: #1a1a1a;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+/* Hide scrollbar for seamless feel */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}

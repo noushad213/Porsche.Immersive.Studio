@@ -1,0 +1,26 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import SplashScreen from "@/components/SplashScreen";
+import Hero from "@/components/Hero";
+
+export default function Home() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  const handleRestart = () => {
+    setIsLoading(true);
+  };
+
+  return (
+    <main className="w-full min-h-screen bg-background text-foreground relative selection:bg-porsche-red selection:text-white">
+      <AnimatePresence mode="wait">
+        {isLoading && (
+          <SplashScreen key="splash" onComplete={() => setIsLoading(false)} />
+        )}
+      </AnimatePresence>
+
+      {!isLoading && <Hero onReplay={handleRestart} />}
+    </main>
+  );
+}
