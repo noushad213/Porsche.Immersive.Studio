@@ -1,108 +1,145 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState, MouseEvent } from "react";
+import { motion, useSpring, useTransform } from "framer-motion";
+import { ShoppingCart, Heart, Menu } from "lucide-react";
 
 export default function Hero({ onReplay }: { onReplay?: () => void }) {
+    // Smooth springs for tracking mouse
+    const mouseX = useSpring(0, { stiffness: 50, damping: 20 });
+    const mouseY = useSpring(0, { stiffness: 50, damping: 20 });
+
+    const handleMouseMove = (e: MouseEvent) => {
+        // Calculate offset from center of screen (-1 to 1)
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        mouseX.set(x);
+        mouseY.set(y);
+    };
+
+    // Parallax values based on mouse position
+    const bgX = useTransform(mouseX, [-1, 1], [30, -30]);
+    const bgY = useTransform(mouseY, [-1, 1], [30, -30]);
+    const bgRotateX = useTransform(mouseY, [-1, 1], [-5, 5]);
+    const bgRotateY = useTransform(mouseX, [-1, 1], [-5, 5]);
+
+    const textX = useTransform(mouseX, [-1, 1], [-10, 10]);
+    const textY = useTransform(mouseY, [-1, 1], [-10, 10]);
+
     return (
-        <section className="relative w-full h-screen overflow-hidden flex flex-col justify-center px-6 md:px-20 bg-[#0a0a0a]">
-            {/* Background container for future 3D or video */}
+        <section
+            className="relative w-full h-screen overflow-hidden flex flex-col justify-center bg-[#f8f6f3]"
+            onMouseMove={handleMouseMove}
+        >
+            {/* Top Navigation Overlay (Icons only) */}
+            <motion.nav
+                className="absolute top-0 w-full px-6 py-8 flex justify-between items-center z-50 pointer-events-auto"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 0.5 }}
+            >
+                {/* Brand in top left just for grounding */}
+                <div className="font-mono text-xs tracking-widest text-black/50 uppercase">
+                    Porsche.Studio
+                </div>
+
+                {/* Right side icons */}
+                <div className="flex items-center gap-6">
+                    <button className="text-[#2a2724] hover:text-porsche-red transition-colors">
+                        <Heart className="w-5 h-5" strokeWidth={1.5} />
+                    </button>
+                    <button className="text-[#2a2724] hover:text-porsche-red transition-colors relative">
+                        <ShoppingCart className="w-5 h-5" strokeWidth={1.5} />
+                        <span className="absolute -top-1 -right-2 bg-porsche-red text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold">
+                            0
+                        </span>
+                    </button>
+                    <div className="w-px h-6 bg-black/10 mx-2"></div>
+                    <button className="text-[#2a2724] hover:text-porsche-red transition-colors flex items-center gap-2 uppercase font-mono text-xs tracking-widest">
+                        <Menu className="w-5 h-5" strokeWidth={1.5} />
+                        <span className="hidden md:inline">Menu</span>
+                    </button>
+                </div>
+            </motion.nav>
+
+            {/* Background container (Image) */}
             <motion.div
-                className="absolute inset-0 z-0 bg-gradient-to-b from-[#111] to-black"
+                className="absolute inset-0 z-0 bg-gradient-to-b from-[#ede9e3] to-[#f8f6f3] flex items-center justify-center pointer-events-none perspective-[1000px]"
                 initial={{ scale: 1.05, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 1.5, ease: "easeOut" }}
             >
-                {/* Placeholder for Canvas / 3D Configurator Hero View */}
+                <motion.img
+                    src="/images/splash.png"
+                    alt="Porsche Layout"
+                    className="w-[80vw] md:w-[60vw] max-w-4xl object-contain opacity-[0.06] mix-blend-multiply filter grayscale saturate-0"
+                    style={{
+                        x: bgX,
+                        y: bgY,
+                        rotateX: bgRotateX,
+                        rotateY: bgRotateY,
+                        transformStyle: "preserve-3d"
+                    }}
+                />
+
+                {/* Grid texture overlay for that premium technical feel tying it to the splash screen */}
+                <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: "linear-gradient(#2a2724 1px, transparent 1px), linear-gradient(90deg, #2a2724 1px, transparent 1px)", backgroundSize: "48px 48px" }}></div>
             </motion.div>
 
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 h-full items-center pt-20">
-                {/* Left Side: Brand & CTA */}
-                <div className="flex flex-col items-start gap-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
-                    >
-                        <h2 className="text-porsche-red font-mono tracking-widest uppercase text-xs md:text-sm mb-3">
-                            Porsche Immersive
-                        </h2>
-                        <h1 className="text-5xl md:text-8xl font-bold uppercase tracking-tight text-white mb-4 leading-none">
-                            911 GT2 RS
-                        </h1>
-                        <p className="text-gray-400 text-base md:text-lg max-w-md font-light leading-relaxed">
-                            Experience the pinnacle of motorsport engineering, brought directly to the digital realm.
-                        </p>
-                    </motion.div>
+            {/* Center Content */}
+            <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4 pointer-events-none">
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
+                    className="flex flex-col items-center pointer-events-none"
+                    style={{
+                        x: textX,
+                        y: textY
+                    }}
+                >
+                    <h2 className="text-porsche-red font-mono tracking-widest uppercase text-xs md:text-sm mb-4">
+                        The Immersive Experience
+                    </h2>
+                    <h1 className="text-6xl md:text-9xl font-bold uppercase tracking-tighter text-[#1a1714] mb-6 leading-none">
+                        Porsche<br /><span className="text-4xl md:text-7xl text-[#8c8882]">Studio</span>
+                    </h1>
+                    <p className="text-[#8c8882] text-base md:text-lg max-w-lg font-light leading-relaxed mb-12">
+                        Configure the ultimate machine, or travel back in time to experience the heritage of motorsport engineering.
+                    </p>
+                </motion.div>
 
-                    <motion.div
-                        className="flex flex-wrap gap-4 mt-4"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 0.6 }}
-                    >
-                        <button className="px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors uppercase tracking-widest text-xs flex items-center justify-center min-w-[140px]">
-                            Explore
-                        </button>
-                        <button className="px-8 py-3 bg-transparent border border-white/20 text-white font-semibold flex items-center justify-center rounded-full hover:bg-white/10 transition-colors uppercase tracking-widest text-xs min-w-[140px] backdrop-blur-sm">
-                            Configure
-                        </button>
-                    </motion.div>
-                </div>
-
-                {/* Right Side: Info Cards */}
-                <div className="hidden md:flex flex-col items-end gap-5 h-full justify-center pr-10">
-                    <InfoCard title="Power" value="700" unit="hp" delay={0.8} />
-                    <InfoCard title="0-100 km/h" value="2.8" unit="s" delay={0.9} />
-                    <InfoCard title="Top Track Speed" value="340" unit="km/h" delay={1.0} />
-                </div>
-            </div>
-
-            {/* Scroll Indicator */}
-            <motion.div
-                className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.5, duration: 1 }}
-            >
-                {/* Temporary debug button for Phase 1 testing! */}
-                {onReplay && (
-                    <button
-                        onClick={onReplay}
-                        className="mb-8 px-4 py-2 bg-porsche-red/20 text-porsche-red border border-porsche-red/50 rounded-full text-[10px] uppercase font-bold tracking-widest hover:bg-porsche-red hover:text-white transition-all cursor-pointer z-50 pointer-events-auto"
-                    >
-                        [Debug] Replay Splash
+                {/* Central Action Buttons */}
+                <motion.div
+                    className="flex flex-col md:flex-row gap-6 w-full max-w-md justify-center mt-4 pointer-events-auto"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 0.6 }}
+                >
+                    <button className="group relative w-full md:w-auto px-10 py-4 bg-transparent border border-[#d4cfc8] text-[#1a1714] font-medium flex-1 items-center justify-center rounded-sm hover:border-[#1a1714] transition-all duration-300 uppercase tracking-[0.2em] text-xs backdrop-blur-sm overflow-hidden shadow-sm hover:shadow-md bg-white/50">
+                        <span className="relative z-10 transition-colors duration-300 group-hover:text-white">Explore Models</span>
+                        <div className="absolute inset-0 bg-[#1a1714] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0"></div>
                     </button>
-                )}
 
-                <span className="text-[10px] uppercase tracking-[0.3em] text-gray-500 font-medium">Scroll to ignite</span>
-                <div className="w-[1px] h-16 bg-white/10 relative overflow-hidden">
-                    <motion.div
-                        className="absolute top-0 left-0 w-full h-1/2 bg-porsche-red"
-                        animate={{ y: ["-100%", "200%"] }}
-                        transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                    />
-                </div>
-            </motion.div>
-        </section>
-    );
-}
-
-function InfoCard({ title, value, unit, delay }: { title: string, value: string, unit: string, delay: number }) {
-    return (
-        <motion.div
-            className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] p-5 rounded-2xl w-56 shadow-2xl relative overflow-hidden group"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-        >
-            {/* Subtle hover gleam */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-            <div className="text-gray-400 uppercase text-[10px] tracking-[0.2em] mb-2">{title}</div>
-            <div className="flex items-baseline gap-1.5">
-                <span className="text-4xl font-bold text-white tracking-tighter">{value}</span>
-                <span className="text-porsche-red font-mono text-sm tracking-wider">{unit}</span>
+                    <button className="group relative w-full md:w-auto px-10 py-4 bg-porsche-red text-white border border-porsche-red font-medium flex-1 items-center justify-center rounded-sm transition-all duration-300 uppercase tracking-[0.2em] text-xs overflow-hidden shadow-sm hover:shadow-lg hover:shadow-porsche-red/20 shadow-porsche-red/10">
+                        <span className="relative z-10">Enter Journey</span>
+                        <div className="absolute inset-0 bg-[#e01535] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0"></div>
+                    </button>
+                </motion.div>
             </div>
-        </motion.div>
+
+            {/* Temporary debug button for Phase 1 testing! */}
+            {onReplay && (
+                <motion.button
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.5, duration: 1 }}
+                    onClick={onReplay}
+                    className="absolute bottom-8 left-6 px-4 py-2 bg-porsche-red/10 text-porsche-red border border-porsche-red/30 rounded-full text-[10px] uppercase font-bold tracking-widest hover:bg-porsche-red hover:text-white transition-all cursor-pointer z-50 pointer-events-auto shadow-sm"
+                >
+                    [Debug] Replay Splash
+                </motion.button>
+            )}
+        </section>
     );
 }

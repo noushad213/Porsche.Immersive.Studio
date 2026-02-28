@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
+
 import SplashScreen from "@/components/SplashScreen";
 import Hero from "@/components/Hero";
+import StoryStack from "@/components/StoryStack";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -20,7 +23,13 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {!isLoading && <Hero onReplay={handleRestart} />}
+      {!isLoading && (
+        <>
+          <Hero onReplay={handleRestart} />
+          <StoryStack />
+          <Footer />
+        </>
+      )}
     </main>
   );
 }

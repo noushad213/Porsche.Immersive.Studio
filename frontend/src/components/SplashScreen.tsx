@@ -308,8 +308,8 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
                 @keyframes stripeReveal { from { opacity: 0; transform: scaleY(0); } to { opacity: 0.7; transform: scaleY(1); } }
                 .edge-stripe-r { left: auto; right: 0; animation-delay: 0.5s; }
 
-                .car-silhouette { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: clamp(400px, 60vw, 800px); opacity: 0; animation: carFade 1.2s ease 1s forwards; pointer-events: none; z-index: 1; }
-                @keyframes carFade { from { opacity: 0; transform: translateX(-50%) translateY(10px); } to { opacity: 0.07; transform: translateX(-50%) translateY(0); } }
+                .car-silhouette { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: clamp(400px, 60vw, 800px); opacity: 0; animation: carFade 1.2s ease 1s forwards; pointer-events: none; z-index: 1; mix-blend-mode: multiply; filter: grayscale(100%) contrast(1.1); object-fit: contain; }
+                @keyframes carFade { from { opacity: 0; transform: translateX(-50%) translateY(20px); filter: grayscale(100%) blur(4px); } to { opacity: 0.15; transform: translateX(-50%) translateY(0); filter: grayscale(100%) blur(0px); } }
 
                 @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
                 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -336,14 +336,7 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
             <div className="diag-line diag-line-1"></div>
             <div className="diag-line diag-line-2"></div>
 
-            <svg className="car-silhouette" viewBox="0 0 900 350" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M80 280 Q90 230 140 200 Q200 160 280 145 Q340 130 400 128 Q460 126 510 130 Q570 135 620 150 Q680 170 720 200 Q760 230 780 260 Q790 275 800 280 L80 280Z" fill="#2a2724" />
-                <path d="M250 280 Q260 240 290 210 Q330 178 380 168 Q430 158 480 160 Q530 162 570 175 Q610 190 630 215 Q650 240 655 280Z" fill="#1a1714" />
-                <circle cx="210" cy="294" r="48" fill="#2a2724" />
-                <circle cx="210" cy="294" r="28" fill="#1a1714" />
-                <circle cx="680" cy="294" r="48" fill="#2a2724" />
-                <circle cx="680" cy="294" r="28" fill="#1a1714" />
-            </svg>
+            <img src="/images/splash.png" alt="Porsche Shadow" className="car-silhouette" />
 
             <div className="status-bar">
                 <span className="status-dot"></span>
