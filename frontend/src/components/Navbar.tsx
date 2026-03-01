@@ -1,12 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingCart, Heart, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { useShop } from "@/context/ShopContext";
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const { cartItems } = useShop();
+
+    // Prevent hydration mismatch by rendering 0 initially on server
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        const timer = setTimeout(() => setMounted(true), 0);
+        return () => clearTimeout(timer);
+    }, []);
 
     return (
         <>
@@ -29,9 +38,16 @@ export default function Navbar() {
                     </Link>
                     <Link href="/cart" className="text-[#2a2724] hover:text-porsche-red transition-colors relative">
                         <ShoppingCart className="w-5 h-5" strokeWidth={1.5} />
-                        <span className="absolute -top-1 -right-2 bg-porsche-red text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold">
-                            0
-                        </span>
+                        {mounted && cartItems.length > 0 && (
+                            <motion.span
+                                key={cartItems.length}
+                                initial={{ scale: 0.5, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                className="absolute -top-1 -right-2 bg-porsche-red text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold"
+                            >
+                                {cartItems.length}
+                            </motion.span>
+                        )}
                     </Link>
                     <div className="w-px h-6 bg-black/10 mx-2"></div>
                     <button

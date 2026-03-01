@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ShopProvider } from "@/context/ShopContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,6 +18,10 @@ export const metadata: Metadata = {
   description: "A scroll-driven, cinematic digital showroom that transforms traditional car browsing into a performance-led narrative experience.",
 };
 
+export const viewport = {
+  themeColor: '#1a1714',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,7 +32,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ShopProvider>
+          {children}
+        </ShopProvider>
       </body>
     </html>
   );

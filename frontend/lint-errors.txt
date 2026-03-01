@@ -1,0 +1,45 @@
+
+C:\dev\porshe-plus\frontend\src\components\Navbar.tsx:
+  Line 15: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\dev\porshe-plus\frontend\src\components\Navbar.tsx:15:21
+  13 |     // Prevent hydration mismatch by rendering 0 initially on server
+  14 |     const [mounted, setMounted] = useState(false);
+> 15 |     useEffect(() => setMounted(true), []);
+     |                     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  16 |
+  17 |     return (
+  18 |         <>
+
+C:\dev\porshe-plus\frontend\src\components\SplashScreen.tsx:
+  Line 58: 'startTime' is never reassigned. Use 'const' instead.
+
+C:\dev\porshe-plus\frontend\src\components\StoryStack.tsx:
+  Line 87: Unexpected any. Specify a different type.
+  Line 119: React Hook "useTransform" is called conditionally. React Hooks must be called in the exact same order in every component render.
+  Line 177: Unexpected any. Specify a different type.
+  Line 194: Unexpected any. Specify a different type.
+
+C:\dev\porshe-plus\frontend\src\context\ShopContext.tsx:
+  Line 33: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\dev\porshe-plus\frontend\src\context\ShopContext.tsx:33:24
+  31 |         // Load from local storage if exists
+  32 |         const savedCart = localStorage.getItem("porsche_cart");
+> 33 |         if (savedCart) setCartItems(JSON.parse(savedCart));
+     |                        ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  34 |
+  35 |         const savedWishlist = localStorage.getItem("porsche_wishlist");
+  36 |         if (savedWishlist) setWishlistItems(JSON.parse(savedWishlist));

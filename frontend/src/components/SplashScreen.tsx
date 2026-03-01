@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { useProgress } from "@react-three/drei";
 
 const STEPS = [
     { label: 'Loading 3D Models', threshold: 0 },
@@ -12,7 +11,6 @@ const STEPS = [
 ];
 
 export default function SplashScreen({ onComplete }: { onComplete: () => void }) {
-    const { progress: currentProgress, active } = useProgress();
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
     const [pct, setPct] = useState(0);
@@ -21,10 +19,11 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
 
     // Audio triggering effect
     useEffect(() => {
-        if (pct >= 98 && audioRef.current) {
+        // Trigger the sound instantly on mount to capture any inherited user-gesture token
+        if (pct >= 0 && audioRef.current) {
             const audio = audioRef.current;
 
-            // Only play if it hasn't started yet
+            // Only play if it is at the very beginning and currently paused
             if (audio.currentTime === 0 && audio.paused) {
                 audio.volume = 1.0;
 
@@ -36,7 +35,7 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
                     });
                 }
 
-                // Wait 4 seconds, then start fading out
+                // Wait 3.5 seconds, then start fading out so it finishes exactly as the page reveals
                 setTimeout(() => {
                     const fadeAudio = setInterval(() => {
                         if (audio.volume > 0.05) {
@@ -47,15 +46,16 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
                             clearInterval(fadeAudio);
                         }
                     }, 50);
-                }, 4000);
+                }, 3500);
             }
         }
     }, [pct]);
 
     // Progress Loop
     useEffect(() => {
-        const TOTAL_DURATION = 3200;
-        let startTime = performance.now();
+        // Slowing down the splash duration so the audio finishes completely
+        const TOTAL_DURATION = 4200;
+        const startTime = performance.now();
         let animationFrameId: number;
         let isSimTimerDone = false;
 
@@ -68,8 +68,8 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
             const progress = Math.min(elapsed / TOTAL_DURATION, 1);
             const rawPct = Math.floor(easeInOutQuart(progress) * 100);
 
-            // Sync visual progress taking Drei's actual progress into account
-            const targetScore = active ? Math.min(rawPct, currentProgress) : rawPct;
+            // Sync visual progress - we use rawPct now for non-3D pages
+            const targetScore = rawPct;
 
             setPct(targetScore);
             setTimeStr((elapsed / 1000).toFixed(1) + 's');
@@ -85,19 +85,18 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
             }
 
             // Completion check
-            if (isSimTimerDone && (!active || currentProgress >= 100)) {
+            if (isSimTimerDone) {
                 setPct(100);
+                // Hold at 100% just long enough for the sound to reach its fade out point
                 setTimeout(() => {
                     onComplete();
-                }, 750); // Pause briefly at 100% just like the original HTML
-            } else if (isSimTimerDone) {
-                animationFrameId = requestAnimationFrame(tick); // Keep ticking if Drei isn't done
+                }, 1000);
             }
         }
 
         animationFrameId = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(animationFrameId);
-    }, [active, currentProgress, onComplete]);
+    }, [onComplete]);
 
     return (
         <motion.div
@@ -399,7 +398,7 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
                 </div>
             </div>
 
-            <audio ref={audioRef} src="/sound/2.mp3" preload="auto" />
+            <audio ref={audioRef} src="/sounds/2.mp3" preload="auto" />
         </motion.div>
     );
 }
